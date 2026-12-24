@@ -55,7 +55,7 @@ def benchmark():
                 for gen_name, generator in types_of_gen.items():
                     data = generator(size, seed=custom_seed)
                     times = []
-                    for _ in range(100):
+                    for _ in range(10):
                         result = algorithm(data.copy())
                         times.append(result[1])
 
