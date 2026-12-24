@@ -12,7 +12,10 @@ def test_generate_seed():
     for generator in types_of_gen.values():
         data1 = generator(100, seed=768768687)
         data2 = generator(100, seed=768768687)
+        data3 = generator(100, seed=768768688997)
         assert data1 == data2
+        assert data1 != data3
+
 
 def test_generate_sorted():
     data = generate_sorted(100, seed=42)

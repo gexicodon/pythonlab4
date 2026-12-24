@@ -4,22 +4,22 @@ import time
 from functools import wraps
 from pathlib import Path
 
-from src.algorithms.generate_data import (
+from algorithms.generate_data import (
     generate_almost_sorted,
     generate_random,
     generate_reversed_sorted,
     generate_sorted,
     generate_with_duplicates,
 )
-from src.algorithms.sorts import heapsort, selection_sort
+from algorithms.sorts import heapsort, selection_sort
 
 
 def timing(func):
     @wraps(func)
     def wrapper(*args, **kwargs):
-        start = time.time()
+        start = time.perf_counter()
         result = func(*args, **kwargs)
-        end = time.time()
+        end = time.perf_counter()
         return result, end - start
     return wrapper
 
@@ -32,9 +32,9 @@ def benchmark_selection_sort(data):
 def benchmark_heapsort(data):
     return heapsort(data)
 
-def benchmark():
-    PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
+def benchmark():
     filename_input = input("Enter the filename (or press Enter to skip): ")
     seed_input = input("Enter the custom seed (or press Enter to skip): ")
     custom_seed = int(seed_input) if seed_input else random.randrange(2**32)
@@ -62,4 +62,3 @@ def benchmark():
                     writer.writerow([algorithm_name, gen_name, size, custom_seed, sum(times)/len(times)])
 
 
-benchmark()
