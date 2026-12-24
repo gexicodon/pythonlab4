@@ -52,7 +52,7 @@ def test_pq_len():
     pq = PriorityQueue()
     pq.push(("prikol", 1))
     pq.push(("neprikol", 3))
-    pq.push(("a", 3))
+    pq.push(("a", 6))
     pq.push(("zabka", 5))
     pq.push(("ishak", 4))
 
