@@ -1,0 +1,19 @@
+[project]
+name = "pythonlaba4"
+version = "0.0.1"
+requires-python = ">=3.12"
+dependencies=["pytest>=9.2.0", "ruff>=0.9"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
